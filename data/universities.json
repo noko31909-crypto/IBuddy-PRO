@@ -1,0 +1,64 @@
+{
+  "top_ranked": [
+    {
+      "name": "Massachusetts Institute of Technology (MIT)",
+      "country": "USA",
+      "qs_rank": 1,
+      "ib_requirement": "40-42 points",
+      "popular_majors": ["Engineering", "Computer Science", "Physics"],
+      "deadline": "January 1"
+    },
+    {
+      "name": "Stanford University", 
+      "country": "USA",
+      "qs_rank": 2,
+      "ib_requirement": "39-42 points",
+      "popular_majors": ["Computer Science", "Engineering", "Business"],
+      "deadline": "January 5"
+    },
+    {
+      "name": "University of Cambridge",
+      "country": "UK", 
+      "qs_rank": 3,
+      "ib_requirement": "40-42 points",
+      "popular_majors": ["Natural Sciences", "Engineering", "Mathematics"],
+      "deadline": "October 15"
+    }
+  ],
+  "europe": [
+    {
+      "name": "University of Amsterdam",
+      "country": "Netherlands",
+      "qs_rank": 58,
+      "ib_requirement": "34-38 points", 
+      "popular_majors": ["Economics", "Psychology", "Computer Science"],
+      "deadline": "January 15"
+    },
+    {
+      "name": "Delft University of Technology",
+      "country": "Netherlands",
+      "qs_rank": 61,
+      "ib_requirement": "36-40 points",
+      "popular_majors": ["Engineering", "Architecture", "Computer Science"],
+      "deadline": "January 15"
+    }
+  ],
+  "canada": [
+    {
+      "name": "University of Toronto",
+      "country": "Canada", 
+      "qs_rank": 21,
+      "ib_requirement": "35-38 points",
+      "popular_majors": ["Computer Science", "Engineering", "Life Sciences"],
+      "deadline": "January 15"
+    },
+    {
+      "name": "University of British Columbia",
+      "country": "Canada",
+      "qs_rank": 34,
+      "ib_requirement": "34-36 points", 
+      "popular_majors": ["Business", "Engineering", "Psychology"],
+      "deadline": "January 15"
+    }
+  ]
+}   

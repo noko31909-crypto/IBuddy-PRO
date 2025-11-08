@@ -1,0 +1,56 @@
+[
+  {
+    "id": "math",
+    "name": "Mathematics AA HL",
+    "color": "#4361ee",
+    "progress": 78,
+    "teacher": "Dr. Smith",
+    "room": "Room 301",
+    "schedule": ["Mon 9:00-10:30", "Wed 9:00-10:30", "Fri 11:00-12:30"]
+  },
+  {
+    "id": "physics", 
+    "name": "Physics HL",
+    "color": "#4ecdc4",
+    "progress": 65,
+    "teacher": "Prof. Johnson",
+    "room": "Lab 205",
+    "schedule": ["Tue 8:00-9:30", "Thu 8:00-9:30", "Fri 8:00-9:30"]
+  },
+  {
+    "id": "chemistry",
+    "name": "Chemistry HL", 
+    "color": "#45b7d1",
+    "progress": 82,
+    "teacher": "Dr. Brown",
+    "room": "Lab 210",
+    "schedule": ["Mon 11:00-12:30", "Wed 11:00-12:30", "Fri 9:30-11:00"]
+  },
+  {
+    "id": "english",
+    "name": "English Literature",
+    "color": "#feca57", 
+    "progress": 70,
+    "teacher": "Ms. Davis",
+    "room": "Room 105",
+    "schedule": ["Tue 10:30-12:00", "Thu 10:30-12:00"]
+  },
+  {
+    "id": "history",
+    "name": "History",
+    "color": "#ff9ff3",
+    "progress": 75,
+    "teacher": "Mr. Wilson",
+    "room": "Room 208", 
+    "schedule": ["Mon 13:00-14:30", "Wed 13:00-14:30"]
+  },
+  {
+    "id": "tok",
+    "name": "Theory of Knowledge",
+    "color": "#ff6b6b",
+    "progress": 45,
+    "teacher": "Dr. Miller",
+    "room": "Room 115",
+    "schedule": ["Tue 13:00-14:30", "Thu 13:00-14:30"]
+  }
+]

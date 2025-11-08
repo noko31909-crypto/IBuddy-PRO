@@ -1,0 +1,29 @@
+{
+  "subjects": {
+    "math": {
+      "name": "Mathematics AA HL",
+      "color": "#4361ee",
+      "topics": ["Algebra", "Functions", "Trigonometry", "Calculus", "Statistics", "Probability"]
+    },
+    "physics": {
+      "name": "Physics HL",
+      "color": "#4ecdc4", 
+      "topics": ["Mechanics", "Thermal Physics", "Waves", "Electricity", "Quantum Physics", "Astrophysics"]
+    },
+    "chemistry": {
+      "name": "Chemistry HL",
+      "color": "#45b7d1",
+      "topics": ["Stoichiometry", "Atomic Structure", "Periodicity", "Chemical Bonding", "Energetics", "Organic Chemistry"]
+    }
+  },
+  "universities": {
+    "high": ["MIT", "Stanford", "Cambridge", "Oxford", "Harvard", "Caltech"],
+    "medium": ["UBC", "University of Toronto", "University of Melbourne", "UCL", "Imperial College London"],
+    "good": ["University of Amsterdam", "University of Sydney", "University of Hong Kong", "National University of Singapore"]
+  },
+  "cas_categories": {
+    "creativity": ["Arts", "Music", "Drama", "Writing", "Design", "Programming"],
+    "activity": ["Sports", "Fitness", "Dance", "Outdoor", "Martial Arts", "Yoga"],
+    "service": ["Community", "Environment", "Education", "Health", "Animal Welfare", "Elderly Care"]
+  }
+}

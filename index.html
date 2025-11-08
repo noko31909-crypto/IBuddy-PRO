@@ -1,0 +1,1296 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IBuddy PRO - Ultimate IB Assistant</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #4361ee;
+            --secondary-color: #3a0ca3;
+            --ai-color: #00b4d8;
+            --user-color: #7209b7;
+            --success-color: #4cc9f0;
+            --warning-color: #f72585;
+            --cas-color: #ff9e00;
+            --ee-color: #06d6a0;
+            --tok-color: #ff6b6b;
+            --light-bg: #f8f9fa;
+            --dark-text: #2b2d42;
+            --light-text: #8d99ae;
+            --white: #ffffff;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--gradient);
+            min-height: 100vh;
+            color: var(--dark-text);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--white);
+            padding: 20px 30px;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            margin-bottom: 25px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo i {
+            font-size: 2.2rem;
+            color: var(--ai-color);
+        }
+
+        .logo h1 {
+            color: var(--secondary-color);
+            font-size: 2rem;
+        }
+
+        .ai-badge {
+            background: linear-gradient(45deg, var(--ai-color), var(--primary-color));
+            color: white;
+            padding: 6px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: bold;
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .profile-pic {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        /* Main Grid */
+        .main-grid {
+            display: grid;
+            grid-template-columns: 300px 1fr 350px;
+            gap: 25px;
+            margin-bottom: 25px;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: var(--shadow);
+            height: fit-content;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 15px;
+            margin-bottom: 8px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .nav-item.active {
+            background: var(--light-bg);
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+
+        .nav-item:hover:not(.active) {
+            background: var(--light-bg);
+        }
+
+        /* Main Content */
+        .main-content {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        /* AI Assistant */
+        .ai-main-section {
+            background: var(--white);
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+        }
+
+        .ai-header {
+            background: linear-gradient(135deg, var(--ai-color), var(--primary-color));
+            color: white;
+            padding: 25px 30px;
+        }
+
+        .ai-header h2 {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+
+        .ai-capabilities {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 12px;
+            padding: 20px 30px;
+            background: var(--light-bg);
+        }
+
+        .capability {
+            text-align: center;
+            padding: 15px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+        }
+
+        .capability:hover {
+            transform: translateY(-3px);
+        }
+
+        .capability i {
+            font-size: 1.5rem;
+            color: var(--ai-color);
+            margin-bottom: 8px;
+        }
+
+        .ai-chat-container {
+            height: 500px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .ai-chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 25px;
+            background: #fafbff;
+        }
+
+        .ai-message {
+            display: flex;
+            margin-bottom: 20px;
+            animation: messageAppear 0.3s ease;
+        }
+
+        @keyframes messageAppear {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .user-message {
+            flex-direction: row-reverse;
+        }
+
+        .message-avatar {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 15px;
+            font-weight: bold;
+            flex-shrink: 0;
+            font-size: 1.3rem;
+        }
+
+        .bot-message .message-avatar {
+            background: linear-gradient(135deg, var(--ai-color), var(--primary-color));
+            color: white;
+        }
+
+        .user-message .message-avatar {
+            background: linear-gradient(135deg, var(--user-color), #b5179e);
+            color: white;
+        }
+
+        .message-content {
+            max-width: 70%;
+            padding: 18px 22px;
+            border-radius: 18px;
+            line-height: 1.6;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .bot-message .message-content {
+            background: white;
+            border: 2px solid #e9ecef;
+        }
+
+        .user-message .message-content {
+            background: linear-gradient(135deg, var(--user-color), #b5179e);
+            color: white;
+        }
+
+        .ai-response {
+            line-height: 1.7;
+        }
+
+        .ai-tip {
+            background: #e3f2fd;
+            border-left: 4px solid var(--ai-color);
+            padding: 12px 15px;
+            margin: 12px 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .ai-warning {
+            background: #ffebee;
+            border-left: 4px solid var(--warning-color);
+            padding: 12px 15px;
+            margin: 12px 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .ai-success {
+            background: #e8f5e8;
+            border-left: 4px solid #4caf50;
+            padding: 12px 15px;
+            margin: 12px 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .ai-chat-input-container {
+            padding: 20px 25px;
+            background: white;
+            border-top: 2px solid #e9ecef;
+        }
+
+        .ai-input-group {
+            display: flex;
+            gap: 12px;
+            align-items: flex-end;
+        }
+
+        #ai-message-input {
+            flex: 1;
+            padding: 15px 18px;
+            border: 2px solid #e9ecef;
+            border-radius: 12px;
+            resize: none;
+            height: 60px;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        #ai-message-input:focus {
+            outline: none;
+            border-color: var(--ai-color);
+            box-shadow: 0 0 0 3px rgba(0, 180, 216, 0.1);
+        }
+
+        #send-ai-message {
+            background: linear-gradient(135deg, var(--ai-color), var(--primary-color));
+            color: white;
+            border: none;
+            padding: 15px 25px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        #send-ai-message:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(0, 180, 216, 0.3);
+        }
+
+        .ai-quick-questions {
+            padding: 20px 25px;
+            background: var(--light-bg);
+            border-top: 1px solid #e9ecef;
+        }
+
+        .quick-questions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .quick-question {
+            background: white;
+            border: 2px solid #e9ecef;
+            padding: 12px 15px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: left;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .quick-question:hover {
+            border-color: var(--ai-color);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        /* Progress Dashboard */
+        .progress-dashboard {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: var(--shadow);
+        }
+
+        .progress-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .progress-ring {
+            text-align: center;
+            padding: 20px;
+            background: var(--light-bg);
+            border-radius: 15px;
+        }
+
+        .progress-ring canvas {
+            max-width: 80px;
+            margin-bottom: 10px;
+        }
+
+        /* Exam Simulator */
+        .exam-simulator {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: var(--shadow);
+        }
+
+        .exam-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 12px;
+            margin: 20px 0;
+        }
+
+        .exam-btn {
+            padding: 15px;
+            background: var(--light-bg);
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            font-weight: 500;
+        }
+
+        .exam-btn:hover {
+            border-color: var(--ai-color);
+            transform: translateY(-2px);
+        }
+
+        /* CAS Generator */
+        .cas-generator {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: var(--shadow);
+        }
+
+        .cas-categories {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .cas-category {
+            padding: 20px;
+            background: var(--light-bg);
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .cas-category.creativity {
+            border-left: 4px solid var(--cas-color);
+        }
+
+        .cas-category.activity {
+            border-left: 4px solid var(--success-color);
+        }
+
+        .cas-category.service {
+            border-left: 4px solid var(--primary-color);
+        }
+
+        /* Right Sidebar */
+        .right-sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .widget {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: var(--shadow);
+        }
+
+        /* Typing Animation */
+        .typing-indicator {
+            display: flex;
+            align-items: center;
+            color: var(--light-text);
+            font-style: italic;
+        }
+
+        .typing-dots {
+            display: flex;
+            margin-left: 10px;
+        }
+
+        .typing-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--ai-color);
+            border-radius: 50%;
+            margin: 0 3px;
+            animation: typing 1.4s infinite ease-in-out;
+        }
+
+        .typing-dot:nth-child(1) { animation-delay: -0.32s; }
+        .typing-dot:nth-child(2) { animation-delay: -0.16s; }
+
+        @keyframes typing {
+            0%, 80%, 100% { transform: scale(0); opacity: 0.5; }
+            40% { transform: scale(1); opacity: 1; }
+        }
+
+        /* Stats */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .stat-card {
+            background: var(--light-bg);
+            padding: 15px;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .main-grid {
+                grid-template-columns: 250px 1fr;
+            }
+            .right-sidebar {
+                grid-column: 1 / -1;
+                flex-direction: row;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .main-grid {
+                grid-template-columns: 1fr;
+            }
+            .right-sidebar {
+                flex-direction: column;
+            }
+            .header {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+            .cas-categories {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <i class="fas fa-robot"></i>
+                <div>
+                    <h1>IBuddy PRO</h1>
+                    <div class="ai-badge">ULTIMATE IB ASSISTANT</div>
+                </div>
+            </div>
+            <div class="user-profile">
+                <div class="profile-pic">IS</div>
+                <div>
+                    <div style="font-weight: bold;">Иван Сидоров</div>
+                    <div style="font-size: 0.9rem; color: var(--light-text);">IB Diploma Year 2</div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Grid -->
+        <div class="main-grid">
+            <!-- Left Sidebar -->
+            <div class="sidebar">
+                <div class="nav-item active">
+                    <i class="fas fa-home"></i>
+                    <span>Главная панель</span>
+                </div>
+                <div class="nav-item">
+                    <i class="fas fa-brain"></i>
+                    <span>AI Помощник</span>
+                </div>
+                <div class="nav-item">
+                    <i class="fas fa-tasks"></i>
+                    <span>Мои задания</span>
+                </div>
+                <div class="nav-item">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Аналитика</span>
+                </div>
+                <div class="nav-item">
+                    <i class="fas fa-graduation-cap"></i>
+                    <span>Экзамены</span>
+                </div>
+                <div class="nav-item">
+                    <i class="fas fa-project-diagram"></i>
+                    <span>CAS Проекты</span>
+                </div>
+                <div class="nav-item">
+                    <i class="fas fa-university"></i>
+                    <span>Университеты</span>
+                </div>
+                <div class="nav-item">
+                    <i class="fas fa-cog"></i>
+                    <span>Настройки</span>
+                </div>
+
+                <!-- Quick Stats -->
+                <div style="margin-top: 30px; padding-top: 20px; border-top: 2px solid var(--light-bg);">
+                    <h4 style="margin-bottom: 15px;">📊 Быстрая статистика</h4>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-number">12</div>
+                            <div>Активных задач</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">78%</div>
+                            <div>Прогресс</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">24</div>
+                            <div>Дней до экзаменов</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">3</div>
+                            <div>CAS проекта</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Content -->
+            <div class="main-content">
+                <!-- AI Assistant -->
+                <section class="ai-main-section">
+                    <div class="ai-header">
+                        <h2>🤖 IBuddy AI Assistant</h2>
+                        <p>Ваш личный интеллектуальный помощник в мире International Baccalaureate</p>
+                    </div>
+
+                    <div class="ai-capabilities">
+                        <div class="capability">
+                            <i class="fas fa-graduation-cap"></i>
+                            <div>TOK Эссе</div>
+                        </div>
+                        <div class="capability">
+                            <i class="fas fa-flask"></i>
+                            <div>IA Помощник</div>
+                        </div>
+                        <div class="capability">
+                            <i class="fas fa-clock"></i>
+                            <div>Тайм-менеджмент</div>
+                        </div>
+                        <div class="capability">
+                            <i class="fas fa-brain"></i>
+                            <div>Экзамены</div>
+                        </div>
+                        <div class="capability">
+                            <i class="fas fa-project-diagram"></i>
+                            <div>CAS Проекты</div>
+                        </div>
+                        <div class="capability">
+                            <i class="fas fa-chart-bar"></i>
+                            <div>Аналитика</div>
+                        </div>
+                    </div>
+
+                    <div class="ai-chat-container">
+                        <div id="ai-chat-messages" class="ai-chat-messages">
+                            <div class="ai-message bot-message">
+                                <div class="message-avatar">🤖</div>
+                                <div class="message-content">
+                                    <div class="ai-response">
+                                        <strong>IBuddy AI PRO:</strong> Добро пожаловать в улучшенную версию! Теперь я могу:
+                                        
+                                        <div class="ai-tip">
+                                            <strong>🎯 Предиктивная аналитика:</strong> Предсказываю ваши результаты на основе прогресса
+                                        </div>
+                                        
+                                        <div class="ai-tip">
+                                            <strong>🔮 Симулятор экзаменов:</strong> Тренируйтесь в реальных условиях
+                                        </div>
+                                        
+                                        <div class="ai-tip">
+                                            <strong>🌟 Генератор CAS идей:</strong> Персонализированные проекты под ваши интересы
+                                        </div>
+
+                                        <div class="ai-success">
+                                            <strong>💡 Что вас интересует в первую очередь?</strong>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="ai-chat-input-container">
+                            <div class="ai-input-group">
+                                <textarea 
+                                    id="ai-message-input" 
+                                    placeholder="Задайте любой вопрос о IB: TOK эссе, IA, экзамены, тайм-менеджмент..."
+                                    rows="1"
+                                ></textarea>
+                                <button id="send-ai-message">
+                                    <i class="fas fa-paper-plane"></i>
+                                    Отправить
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="ai-quick-questions">
+                            <h4>🚀 Быстрые вопросы:</h4>
+                            <div class="quick-questions-grid">
+                                <button class="quick-question" data-question="Сгенерируй идеи для CAS проектов в IT сфере">
+                                    💻 CAS в IT
+                                </button>
+                                <button class="quick-question" data-question="Симуляция экзамена по Math AA HL">
+                                    🧮 Экзамен Math
+                                </button>
+                                <button class="quick-question" data-question="Создай расписание на неделю с учетом моих дедлайнов">
+                                    ⏰ Расписание
+                                </button>
+                                <button class="quick-question" data-question="Спрогнозируй мои финальные результаты IB">
+                                    📈 Прогноз оценок
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Progress Dashboard -->
+                <section class="progress-dashboard">
+                    <h3>📊 Персональная панель прогресса</h3>
+                    <div class="progress-grid">
+                        <div class="progress-ring">
+                            <canvas id="mathProgress" width="100" height="100"></canvas>
+                            <div>Math AA HL</div>
+                            <div style="font-weight: bold; color: var(--primary-color);">78%</div>
+                        </div>
+                        <div class="progress-ring">
+                            <canvas id="physicsProgress" width="100" height="100"></canvas>
+                            <div>Physics HL</div>
+                            <div style="font-weight: bold; color: var(--primary-color);">65%</div>
+                        </div>
+                        <div class="progress-ring">
+                            <canvas id="chemistryProgress" width="100" height="100"></canvas>
+                            <div>Chemistry HL</div>
+                            <div style="font-weight: bold; color: var(--primary-color);">82%</div>
+                        </div>
+                        <div class="progress-ring">
+                            <canvas id="tokProgress" width="100" height="100"></canvas>
+                            <div>TOK</div>
+                            <div style="font-weight: bold; color: var(--primary-color);">45%</div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Exam Simulator -->
+                <section class="exam-simulator">
+                    <h3>🎮 AI Симулятор экзаменов</h3>
+                    <p>Тренируйтесь в условиях, максимально приближенных к реальным экзаменам IB</p>
+                    
+                    <div class="exam-options">
+                        <button class="exam-btn" data-paper="math_p1">
+                            <i class="fas fa-calculator"></i><br>
+                            Math Paper 1
+                        </button>
+                        <button class="exam-btn" data-paper="physics_p2">
+                            <i class="fas fa-atom"></i><br>
+                            Physics Paper 2
+                        </button>
+                        <button class="exam-btn" data-paper="chemistry_p3">
+                            <i class="fas fa-flask"></i><br>
+                            Chemistry Paper 3
+                        </button>
+                        <button class="exam-btn" data-paper="english_p1">
+                            <i class="fas fa-book"></i><br>
+                            English Paper 1
+                        </button>
+                    </div>
+
+                    <div class="ai-tip">
+                        <strong>AI Feedback Mode:</strong> После решения задач AI проанализирует ваши ошибки и даст персонализированные рекомендации
+                    </div>
+                </section>
+
+                <!-- CAS Generator -->
+                <section class="cas-generator">
+                    <h3>🌟 Генератор CAS проектов</h3>
+                    <p>Получите персонализированные идеи для Creativity, Activity, Service проектов</p>
+                    
+                    <div class="cas-categories">
+                        <div class="cas-category creativity">
+                            <h4>🎨 Creativity</h4>
+                            <div style="margin-top: 10px; font-size: 0.9rem;">
+                                • Создание образовательного YouTube канала<br>
+                                • Разработка мобильного приложения<br>
+                                • Организация арт-выставки
+                            </div>
+                        </div>
+                        <div class="cas-category activity">
+                            <h4>⚽ Activity</h4>
+                            <div style="margin-top: 10px; font-size: 0.9rem;">
+                                • Подготовка к полумарафону<br>
+                                • Школьный турнир по баскетболу<br>
+                                • Йога-челлендж 30 дней
+                            </div>
+                        </div>
+                        <div class="cas-category service">
+                            <h4>🤝 Service</h4>
+                            <div style="margin-top: 10px; font-size: 0.9rem;">
+                                • Волонтерство в IT-курсах<br>
+                                • Экологический проект школы<br>
+                                • Репетиторство для младших
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Right Sidebar -->
+            <div class="right-sidebar">
+                <!-- University Predictor -->
+                <div class="widget">
+                    <h3>🎓 Предиктор университетов</h3>
+                    <div style="margin: 15px 0;">
+                        <div style="font-size: 0.9rem; color: var(--light-text);">Прогнозируемый балл:</div>
+                        <div style="font-size: 1.5rem; font-weight: bold; color: var(--primary-color);">38/45</div>
+                    </div>
+                    <div class="ai-success">
+                        <strong>Рекомендуемые вузы:</strong><br>
+                        • University of Toronto<br>
+                        • University of British Columbia<br>
+                        • University of Amsterdam
+                    </div>
+                </div>
+
+                <!-- Productivity Tracker -->
+                <div class="widget">
+                    <h3>📈 Трекер продуктивности</h3>
+                    <div style="margin: 15px 0;">
+                        <div>Сегодня: <strong>3.5ч</strong> изучения</div>
+                        <div>Неделя: <strong>18ч</strong> всего</div>
+                    </div>
+                    <canvas id="productivityChart" height="120"></canvas>
+                </div>
+
+                <!-- Quick Task Manager -->
+                <div class="widget">
+                    <h3>✅ Быстрые задачи</h3>
+                    <div style="margin-top: 15px;">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                            <span>Math IA анализ</span>
+                            <span style="color: var(--warning-color);">Завтра</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                            <span>TOK эссе черновик</span>
+                            <span style="color: var(--warning-color);">2 дня</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between;">
+                            <span>Physics lab report</span>
+                            <span>5 дней</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // МЕГА-КЛАСС IBuddy PRO
+        class IBuddyPRO {
+            constructor() {
+                this.knowledgeBase = this.createEnhancedKnowledgeBase();
+                this.init();
+            }
+
+            createEnhancedKnowledgeBase() {
+                return {
+                    // Улучшенная база знаний
+                    'cas_generator': {
+                        patterns: ['cas', 'проект', 'генератор', 'идеи', 'creativity', 'activity', 'service'],
+                        response: `🌟 <strong>Генератор CAS проектов - Персонализированные идеи:</strong>
+
+<div class="ai-tip">
+🎨 <strong>Creativity проекты для IT-студентов:</strong>
+• <strong>Разработка образовательного приложения</strong> для младших студентов по математике
+• <strong>Создание школьного портала</strong> с ресурсами для IB
+• <strong>Ведение IT-блога</strong> о программировании для начинающих
+• <strong>Организация хакатона</strong> для решения школьных проблем
+</div>
+
+<div class="ai-success">
+⚽ <strong>Activity проекты с измеримыми результатами:</strong>
+• <strong>Подготовка к полумарафону 21км</strong> с трекингом прогресса
+• <strong>Создание школьного клуба йоги</strong> с регулярными занятиями
+• <strong>Тренировка школьной команды</strong> по волейболу/баскетболу
+• <strong>Челлендж "1000 км за год"</strong> - бег, велосипед, плавание
+</div>
+
+<div class="ai-warning">
+🤝 <strong>Service проекты с социальным воздействием:</strong>
+• <strong>Волонтерство в онлайн-репетиторстве</strong> для детей из малообеспеченных семей
+• <strong>Создание программы кибербезопасности</strong> для пожилых людей
+• <strong>Экологический проект</strong> по снижению углеродного следа школы
+• <strong>Организация IT-курсов</strong> для женщин в STEM
+</div>
+
+<strong>💡 Выберите направление, и я помогу разработать детальный план!</strong>`
+                    },
+
+                    'exam_simulator': {
+                        patterns: ['экзамен', 'симуляц', 'simulator', 'тренировк', 'пробник'],
+                        response: `🎮 <strong>AI Симулятор экзаменов IB - Режимы тренировки:</strong>
+
+<div class="ai-tip">
+🧮 <strong>Math AA HL Paper 1 (2 часа):</strong>
+• <strong>Без калькулятора</strong> - чистые математические навыки
+• <strong>10 сложных задач</strong> из всех тем syllabus
+• <strong>AI анализ ошибок</strong> с рекомендациями
+• <strong>Сравнение с эталонными решениями</strong>
+</div>
+
+<div class="ai-success">
+⚛️ <strong>Physics HL Paper 2 (2.5 часа):</strong>
+• <strong>Развернутые ответы</strong> на концептуальные вопросы
+• <strong>Экспериментальные задачи</strong> с анализом данных
+• <strong>Пошаговая проверка</strong> методов решения
+• <strong>Фокус на оформление</strong> согласно критериям IB
+</div>
+
+<div class="ai-tip">
+🔬 <strong>Chemistry HL Paper 3 (1.5 часа):</strong>
+• <strong>Options topics</strong> на выбор
+• <strong>Лабораторные техники</strong> и безопасность
+• <strong>Анализ экспериментальных данных</strong>
+• <strong>Связь теории с практикой</strong>
+</div>
+
+<strong>🚀 Какой экзамен хотите потренировать? Я создам персонализированный тест!</strong>`
+                    },
+
+                    'progress_analytics': {
+                        patterns: ['прогресс', 'аналитик', 'статистик', 'результат', 'прогноз'],
+                        response: `📊 <strong>AI Аналитика вашего прогресса:</strong>
+
+<div class="ai-success">
+🎯 <strong>Текущие показатели:</strong>
+• <strong>Общий прогресс:</strong> 78% завершения программы
+• <strong>Сильные стороны:</strong> Математика (85%), Химия (82%)
+• <strong>Зоны роста:</strong> TOK (45%), Физика (65%)
+• <strong>Прогнозируемый балл:</strong> 38/45 points
+</div>
+
+<div class="ai-tip">
+📈 <strong>Рекомендации по улучшению:</strong>
+• <strong>TOK эссе:</strong> Уделить 5 часов в неделю на структурирование
+• <strong>Physics IA:</strong> Сфокусироваться на экспериментальной части
+• <strong>Математика:</strong> Поддерживать текущий темп, добавить сложные задачи
+• <strong>Время:</strong> Оптимизировать расписание для равномерного распределения нагрузки
+</div>
+
+<div class="ai-warning">
+⚠️ <strong>Риски и дедлайны:</strong>
+• <strong>TOK эссе:</strong> 14 дней до дедлайна - начать финальную версию
+• <strong>Math IA:</strong> 21 день - завершить анализ данных
+• <strong>CAS проекты:</strong> 2 проекта требуют документации
+</div>
+
+<strong>💡 Хотите детальный план улучшения на следующую неделю?</strong>`
+                    },
+
+                    'university_predictor': {
+                        patterns: ['университет', 'вуз', 'поступлен', 'прием', 'application'],
+                        response: `🎓 <strong>AI Предиктор университетов и планировщик поступления:</strong>
+
+<div class="ai-success">
+🏆 <strong>Топ-рекомендации (прогноз 38/45):</strong>
+• <strong>University of Toronto</strong> - 85% шанс поступления
+• <strong>University of British Columbia</strong> - 80% шанс
+• <strong>University of Amsterdam</strong> - 75% шанс
+• <strong>University of Sydney</strong> - 70% шанс
+</div>
+
+<div class="ai-tip">
+📅 <strong>План поступления на 2024:</strong>
+• <strong>Сентябрь-Октябрь:</strong> Подготовка мотивационных писем
+• <strong>Ноябрь:</strong> Подача early applications
+• <strong>Декабрь-Январь:</strong> Основные дедлайны подачи
+• <strong>Февраль-Март:</strong> Подготовка к интервью
+• <strong>Апрель-Май:</strong> Финальные экзамены IB
+</div>
+
+<div class="ai-warning">
+💡 <strong>Улучшение шансов:</strong>
+• <strong>Довести балл до 40+</strong> - откроет Ivy League
+• <strong>Усилить CAS профиль</strong> - лидерские проекты
+• <strong>Подготовить портфолио</strong> - академические достижения
+</div>
+
+<strong>🚀 Какой университет вас интересует? Я создам детальный план поступления!</strong>`
+                    },
+
+                    'default': {
+                        patterns: [],
+                        response: `🤖 <strong>IBuddy AI PRO:</strong> Я понял ваш запрос! 
+
+Теперь я могу предложить вам:
+
+<div class="ai-tip">
+🎮 <strong>Инновационные функции:</strong>
+• AI симулятор экзаменов с реалистичными условиями
+• Генератор CAS проектов с персонализацией
+• Предиктивная аналитика успеваемости
+• Планировщик поступления в университеты
+• Голосовой помощник (скоро)
+• AR визуализации сложных концепций
+</div>
+
+<div class="ai-success">
+📊 <strong>Умная аналитика:</strong>
+• Предсказание финальных результатов
+• Выявление зон роста
+• Оптимизация расписания
+• Трекер ментального здоровья
+• Анализ стиля обучения
+</div>
+
+<div class="ai-tip">
+🌟 <strong>Personalized Learning:</strong>
+• Адаптация под ваш когнитивный стиль
+• Рекомендации на основе биоритмов
+• Геймификация процесса обучения
+• Социальные features для collaboration
+</div>
+
+<strong>💡 Что хотите попробовать в первую очередь?</strong>`
+                    }
+                };
+            }
+
+            init() {
+                this.setupEventListeners();
+                this.initCharts();
+                this.setupExamSimulator();
+                console.log('🚀 IBuddy PRO Mega Edition initialized!');
+            }
+
+            setupEventListeners() {
+                // AI Chat
+                document.getElementById('send-ai-message').addEventListener('click', () => {
+                    this.sendMessage();
+                });
+
+                document.getElementById('ai-message-input').addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' && !e.shiftKey) {
+                        e.preventDefault();
+                        this.sendMessage();
+                    }
+                });
+
+                // Quick questions
+                document.querySelectorAll('.quick-question').forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        const question = e.target.getAttribute('data-question');
+                        document.getElementById('ai-message-input').value = question;
+                        this.sendMessage();
+                    });
+                });
+
+                // Auto-resize textarea
+                this.autoResizeTextarea();
+
+                // Navigation
+                this.setupNavigation();
+            }
+
+            setupNavigation() {
+                document.querySelectorAll('.nav-item').forEach(item => {
+                    item.addEventListener('click', function() {
+                        document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
+                        this.classList.add('active');
+                        // Здесь можно добавить логику переключения разделов
+                    });
+                });
+            }
+
+            setupExamSimulator() {
+                document.querySelectorAll('.exam-btn').forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        const paper = e.target.getAttribute('data-paper');
+                        this.startExamSimulation(paper);
+                    });
+                });
+            }
+
+            startExamSimulation(paper) {
+                const examData = {
+                    'math_p1': { subject: 'Mathematics AA HL', duration: 120, questions: 10 },
+                    'physics_p2': { subject: 'Physics HL', duration: 150, questions: 8 },
+                    'chemistry_p3': { subject: 'Chemistry HL', duration: 90, questions: 6 },
+                    'english_p1': { subject: 'English Literature', duration: 135, questions: 2 }
+                };
+
+                const exam = examData[paper];
+                this.addMessage(`🎮 Запускаю симуляцию ${exam.subject}... Продолжительность: ${exam.duration} минут, вопросов: ${exam.questions}`, 'bot');
+                
+                setTimeout(() => {
+                    this.addMessage(`📝 <strong>Симуляция началась!</strong><br>
+                    • Таймер: ${exam.duration} минут<br>
+                    • Разрешенные материалы: ${paper.includes('math') ? 'Только черновик' : 'Калькулятор + Formula booklet'}<br>
+                    • Режим: Полная имитация реального экзамена<br><br>
+                    <strong>Готовы начать? Напишите "старт" когда будете готовы!</strong>`, 'bot');
+                }, 1000);
+            }
+
+            autoResizeTextarea() {
+                const textarea = document.getElementById('ai-message-input');
+                textarea.addEventListener('input', function() {
+                    this.style.height = 'auto';
+                    this.style.height = (this.scrollHeight) + 'px';
+                });
+            }
+
+            sendMessage() {
+                const input = document.getElementById('ai-message-input');
+                const message = input.value.trim();
+                
+                if (!message) return;
+
+                this.addMessage(message, 'user');
+                input.value = '';
+                input.style.height = 'auto';
+
+                this.showTypingIndicator();
+
+                setTimeout(() => {
+                    this.removeTypingIndicator();
+                    const response = this.generateResponse(message);
+                    this.addMessage(response, 'bot');
+                }, 1500 + Math.random() * 1000);
+            }
+
+            addMessage(content, sender) {
+                const chatMessages = document.getElementById('ai-chat-messages');
+                
+                const messageDiv = document.createElement('div');
+                messageDiv.className = `ai-message ${sender}-message`;
+                
+                const avatar = sender === 'user' ? '👤' : '🤖';
+                const messageContent = sender === 'bot' ? content : content;
+
+                messageDiv.innerHTML = `
+                    <div class="message-avatar">${avatar}</div>
+                    <div class="message-content">
+                        ${messageContent}
+                    </div>
+                `;
+                
+                chatMessages.appendChild(messageDiv);
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            }
+
+            showTypingIndicator() {
+                const chatMessages = document.getElementById('ai-chat-messages');
+                
+                const typingDiv = document.createElement('div');
+                typingDiv.className = 'ai-message bot-message';
+                typingDiv.id = 'typing-indicator';
+                
+                typingDiv.innerHTML = `
+                    <div class="message-avatar">🤖</div>
+                    <div class="message-content typing-indicator">
+                        IBuddy AI PRO анализирует...
+                        <div class="typing-dots">
+                            <div class="typing-dot"></div>
+                            <div class="typing-dot"></div>
+                            <div class="typing-dot"></div>
+                        </div>
+                    </div>
+                `;
+                
+                chatMessages.appendChild(typingDiv);
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            }
+
+            removeTypingIndicator() {
+                const typingIndicator = document.getElementById('typing-indicator');
+                if (typingIndicator) {
+                    typingIndicator.remove();
+                }
+            }
+
+            generateResponse(userMessage) {
+                const lowerMessage = userMessage.toLowerCase();
+                
+                let bestMatch = this.knowledgeBase.default;
+                let bestScore = 0;
+
+                for (const [category, data] of Object.entries(this.knowledgeBase)) {
+                    if (category === 'default') continue;
+                    
+                    let score = 0;
+                    data.patterns.forEach(pattern => {
+                        if (lowerMessage.includes(pattern)) {
+                            score += pattern.length;
+                        }
+                    });
+                    
+                    if (score > bestScore) {
+                        bestScore = score;
+                        bestMatch = data;
+                    }
+                }
+
+                return bestMatch.response;
+            }
+
+            initCharts() {
+                // Progress Rings
+                this.createProgressRing('mathProgress', 78, '#4361ee');
+                this.createProgressRing('physicsProgress', 65, '#4ecdc4');
+                this.createProgressRing('chemistryProgress', 82, '#45b7d1');
+                this.createProgressRing('tokProgress', 45, '#ff6b6b');
+
+                // Productivity Chart
+                this.createProductivityChart();
+            }
+
+            createProgressRing(canvasId, percent, color) {
+                const canvas = document.getElementById(canvasId);
+                const ctx = canvas.getContext('2d');
+                const centerX = canvas.width / 2;
+                const centerY = canvas.height / 2;
+                const radius = 40;
+                
+                // Background circle
+                ctx.beginPath();
+                ctx.arc(centerX, centerY, radius, 0, 2 * Math.PI);
+                ctx.strokeStyle = '#e9ecef';
+                ctx.lineWidth = 8;
+                ctx.stroke();
+                
+                // Progress circle
+                ctx.beginPath();
+                ctx.arc(centerX, centerY, radius, -0.5 * Math.PI, (2 * Math.PI * percent/100) - 0.5 * Math.PI);
+                ctx.strokeStyle = color;
+                ctx.lineWidth = 8;
+                ctx.stroke();
+            }
+
+            createProductivityChart() {
+                const ctx = document.getElementById('productivityChart').getContext('2d');
+                new Chart(ctx, {
+                    type: 'line',
+                    data: {
+                        labels: ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс'],
+                        datasets: [{
+                            label: 'Часы обучения',
+                            data: [3.5, 4.2, 2.8, 3.9, 4.5, 1.5, 0.8],
+                            borderColor: '#4361ee',
+                            backgroundColor: 'rgba(67, 97, 238, 0.1)',
+                            tension: 0.4,
+                            fill: true
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        plugins: {
+                            legend: {
+                                display: false
+                            }
+                        },
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                max: 5
+                            }
+                        }
+                    }
+                });
+            }
+        }
+
+        // Initialize the MEGA Assistant
+        document.addEventListener('DOMContentLoaded', function() {
+            new IBuddyPRO();
+        });
+    </script>
+</body>
+</html>
